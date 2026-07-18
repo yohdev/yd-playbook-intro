@@ -1,0 +1,16 @@
+{
+  "name": "yd-playbook-intro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A free, hands-on intro to how the YohDev Playbook build system works. Exploratory sandbox only.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "generate": "node scripts/generate.js",
+    "guardian": "node scripts/brand-guardian.js",
+    "bundle": "node scripts/bundle.js",
+    "serve": "python3 -m http.server 8000 --directory intro-output"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

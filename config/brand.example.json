@@ -1,0 +1,65 @@
+{
+  "$comment": "Example brand.json — the reusable 'base requirements' the intro session captures. This is the durable output: it drops into a real YohDev Playbook repo later. The intro-setup skill writes your real version to intro-output/brand.json. Values below are illustrative only.",
+  "meta": {
+    "generated_by": "yd-playbook-intro",
+    "status": "intro-exploratory",
+    "schema_version": "1.0.0",
+    "note": "Exploratory intro config — not a finalized brand system."
+  },
+  "brand": {
+    "name": "Northwind Coffee Roasters",
+    "slug": "northwind",
+    "one_liner": "Small-batch coffee roasted the day it ships.",
+    "positioning": "the neighborhood roaster that delivers fresher coffee for people who notice the difference"
+  },
+  "voice": {
+    "adjectives": ["warm", "candid", "unfussy"],
+    "is_not": ["corporate", "precious", "hype-y"],
+    "personality_axes": {
+      "serious_playful": 3,
+      "classic_modern": 3,
+      "quiet_loud": 2,
+      "premium_accessible": 4,
+      "literal_abstract": 2
+    },
+    "words_use": ["fresh", "roasted", "neighborhood", "honest", "small-batch"],
+    "words_avoid": ["synergy", "world-class", "revolutionary", "disrupt", "leverage"],
+    "sample_in_voice": "We roast on Tuesday and it's on your porch by Thursday. That's the whole trick.",
+    "sample_not_voice": "Leverage our world-class, revolutionary coffee experience to disrupt your morning."
+  },
+  "style": {
+    "palette": [
+      { "role": "brand-1", "name": "Roast", "hex": "#6B3F2B" },
+      { "role": "brand-2", "name": "Copper", "hex": "#C97B3C" },
+      { "role": "neutral-dark", "name": "Ink", "hex": "#1C1712" },
+      { "role": "neutral-light", "name": "Cream", "hex": "#F6F1E7" }
+    ],
+    "type": {
+      "headline": "Fraunces",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "radius": "10px",
+    "mood_refs": {
+      "admire": ["aesop.com", "monocle.com"],
+      "avoid": ["loud discount-retail sites"],
+      "analogue": "A neighborhood bakery's chalkboard menu, but on the web"
+    }
+  },
+  "messaging": {
+    "pillars": [
+      { "title": "Freshness you can taste", "rationale": "Roast-to-door in days, not months, is our core proof point." },
+      { "title": "Made by your neighbors", "rationale": "Local, human, and accountable — not a faceless brand." },
+      { "title": "No coffee snobbery", "rationale": "Great coffee without the intimidation or jargon." }
+    ],
+    "audience": {
+      "primary": "Home coffee drinkers within the metro who care about quality and want it easy",
+      "not_for": "Wholesale/office bulk buyers chasing the lowest price per pound"
+    },
+    "guardrails": [
+      "Never talk down to the reader about coffee knowledge.",
+      "Lead with freshness and locality before price.",
+      "Keep it plain-spoken — no tasting-note jargon without a plain translation."
+    ]
+  }
+}

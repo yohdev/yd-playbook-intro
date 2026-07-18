@@ -1,0 +1,17 @@
+# Generated, exploratory output — never committed. The repo stays a clean set of templates.
+intro-output/
+intro-bundle/
+intro-bundle.zip
+intro-bundle.tgz
+*.guardian-report.html
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
