@@ -17,15 +17,17 @@ complete deliverable. Present it as a friendly menu, not a requirement.
 1. **Offer the menu.** In one short screen (`AskUserQuestion`), ask which extras they'd like — they can
    pick more than one, or none:
    - **MVP logo concepts** → routes to the `brand-logo` skill.
-   - **(Coming) Pitch deck** → if/when the deck module ships; otherwise mention it's part of the full
-     Playbook and skip.
+   - **Pitch deck (.pptx)** → routes to the `brand-pitch-deck` skill.
    - **I'm done** → go straight to the close.
-2. **Run the chosen module(s).** For the logo:
-   - Explain in one line what it does (four marks from your tokens — wordmark, monogram, emblem,
-     abstract).
-   - Route through `brand-logo` (which runs `npm run logo`, then `npm run guardian`).
-   - Walk the four concepts in `intro-output/logo.html`; invite a pick; record it to
-     `brand.json.brand.logo` if they choose one.
+2. **Run the chosen module(s).**
+   - **Logo:** explain in one line (four marks from your tokens — wordmark, monogram, emblem,
+     abstract). Route through `brand-logo` (`npm run logo`, then `npm run guardian`). Walk the four
+     concepts in `intro-output/logo.html`; invite a pick; record it to `brand.json.brand.logo` if they
+     choose one.
+   - **Pitch deck:** explain in one line (an editable `.pptx` in a proven pitch order, on-brand from
+     your tokens, with placeholders where only the founder has the numbers). Route through
+     `brand-pitch-deck` (`npm install` once, then `npm run deck`). Walk which slides came from
+     `brand.json` (positioning, pillars, audience, voice) vs. the labeled placeholders.
 3. **Refresh the bundle.** After any module runs, re-run the packager so the new outputs ride along:
    ```bash
    npm run bundle

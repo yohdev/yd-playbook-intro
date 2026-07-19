@@ -22,7 +22,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const ARTIFACTS = ['style-tile.html', 'style-guide.html', 'messaging-framework.html'];
-const SKILLS = ['brand-voice', 'brand-style-guide', 'brand-messaging-framework', 'brand-logo', 'brand-guardian'];
+const SKILLS = ['brand-voice', 'brand-style-guide', 'brand-messaging-framework', 'brand-logo', 'brand-pitch-deck', 'brand-guardian'];
 
 function parseArgs(argv) {
   const a = { dir: null, out: null };
@@ -81,6 +81,12 @@ function main() {
     for (const f of fs.readdirSync(logoDir)) fs.copyFileSync(path.join(logoDir, f), path.join(dst, f));
     hasLogo = true;
   }
+  let hasDeck = false;
+  const deck = path.join(srcDir, 'pitch-deck.pptx');
+  if (fs.existsSync(deck)) {
+    fs.copyFileSync(deck, path.join(bundleDir, 'artifacts', 'pitch-deck.pptx'));
+    hasDeck = true;
+  }
 
   // 2) the 4 skills, each stamped for reuse
   const stamp = (name) =>
@@ -122,8 +128,8 @@ function main() {
   const rel = path.relative(ROOT, produced);
   console.log(`\n📦 Bundle ready: ${rel}`);
   console.log('   Contents:');
-  console.log(`     artifacts/  → style-tile.html, style-guide.html, messaging-framework.html${hasLogo ? ', logo.html + logo/' : ''}`);
-  console.log('     skills/     → brand-voice, brand-style-guide, brand-messaging-framework, brand-logo, brand-guardian');
+  console.log(`     artifacts/  → style-tile.html, style-guide.html, messaging-framework.html${hasLogo ? ', logo.html + logo/' : ''}${hasDeck ? ', pitch-deck.pptx' : ''}`);
+  console.log('     skills/     → brand-voice, brand-style-guide, brand-messaging-framework, brand-logo, brand-pitch-deck, brand-guardian');
   console.log('     brand.json  → your reusable base requirements');
   console.log('     README.md   → how to view locally + how to reuse');
   console.log('\n   To view: unzip it, then open any file in artifacts/ in your browser.');

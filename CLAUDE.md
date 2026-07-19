@@ -38,13 +38,21 @@ generates is a learning artifact, clearly marked as such.
 | Render the style-guide outline (HTML) | `brand-style-guide` |
 | Render the messaging-framework outline (HTML) | `brand-messaging-framework` |
 | Explore MVP logo concepts (optional extension) | `brand-logo` |
+| Generate an exploratory pitch deck (optional extension) | `brand-pitch-deck` |
 | QA every generated artifact (the agent/loop) | `brand-guardian` |
 
 `intro-setup` is the front door and orchestrates the rest. It captures the user's answers into
 `intro-output/brand.json`, generates the three HTML artifacts from `templates/`, runs `brand-guardian`
 to QA them, then runs `scripts/bundle.js` to zip the deliverable for download. After that core loop it
 offers an **optional extensions menu** (phase 07) for on-brand add-ons built from the same
-`brand.json` — starting with `brand-logo` (MVP logo concepts via `scripts/generate-logo.js`).
+`brand.json`: `brand-logo` (MVP logo concepts via `scripts/generate-logo.js`) and `brand-pitch-deck`
+(an editable `.pptx` via `scripts/generate-deck.js`).
+
+The deck module is the **one exception to "wiring-only, zero-dependency"**: it needs `pptxgenjs` (pure
+JS, no native binaries), declared in `package.json`. Run `npm install` before `npm run deck`. Its
+`.pptx` can't carry the HTML notice the guardian scans, so the engine bakes the exploratory notice into
+the deck itself (cover badge + per-slide footer + file properties) — enforcement at generation time
+instead of via the guardian.
 
 ### Adding an extension module
 Extensions all follow the logo module's shape so they stay uniform: a skill at

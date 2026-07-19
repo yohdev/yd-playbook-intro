@@ -7,11 +7,16 @@
   "scripts": {
     "generate": "node scripts/generate.js",
     "logo": "node scripts/generate-logo.js",
+    "deck": "node scripts/generate-deck.js",
     "guardian": "node scripts/brand-guardian.js",
     "bundle": "node scripts/bundle.js",
     "serve": "python3 -m http.server 8000 --directory intro-output"
   },
   "engines": {
     "node": ">=18"
+  },
+  "//dependencies": "Only the optional pitch-deck module needs a package: pptxgenjs (pure JS, no native binaries). The core intro flow stays dependency-free. Run `npm install` before `npm run deck`.",
+  "dependencies": {
+    "pptxgenjs": "^3.12.0"
   }
 }
