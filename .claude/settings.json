@@ -1,0 +1,16 @@
+{
+  "$comment": "Repo settings for yd-playbook-intro. The SessionStart hook auto-installs the optional pitch-deck dependency (pptxgenjs) in Claude Code on the web, so non-technical testers never run `npm install` themselves. It is cloud-only, idempotent, and never blocks a session — see scripts/install_pkgs.sh.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/install_pkgs.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
