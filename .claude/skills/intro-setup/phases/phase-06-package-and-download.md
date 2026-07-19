@@ -44,5 +44,11 @@ directions to view it locally and reuse it in the real Playbook.
 ## Outputs
 - `intro-bundle.zip` (or `.tgz`), surfaced to the user for download.
 
+## Then: offer the extensions menu
+Before the final close, hand off to **phase 07 (Extensions)** — offer optional on-brand add-ons built
+from the same `brand.json` (starting with MVP logo concepts). If the user takes one, the bundle is
+refreshed there. If they decline, proceed straight to the close. Extras are always opt-in.
+
 ## User Checkpoint
-Confirm the user has the file and knows how to open it. That completes the session.
+Confirm the user has the file and knows how to open it. Then offer phase 07 extras; the session
+completes when they're done (with or without add-ons).

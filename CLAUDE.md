@@ -37,11 +37,22 @@ generates is a learning artifact, clearly marked as such.
 | Capture & express brand voice | `brand-voice` |
 | Render the style-guide outline (HTML) | `brand-style-guide` |
 | Render the messaging-framework outline (HTML) | `brand-messaging-framework` |
+| Explore MVP logo concepts (optional extension) | `brand-logo` |
 | QA every generated artifact (the agent/loop) | `brand-guardian` |
 
 `intro-setup` is the front door and orchestrates the rest. It captures the user's answers into
 `intro-output/brand.json`, generates the three HTML artifacts from `templates/`, runs `brand-guardian`
-to QA them, then runs `scripts/bundle.js` to zip the deliverable for download.
+to QA them, then runs `scripts/bundle.js` to zip the deliverable for download. After that core loop it
+offers an **optional extensions menu** (phase 07) for on-brand add-ons built from the same
+`brand.json` — starting with `brand-logo` (MVP logo concepts via `scripts/generate-logo.js`).
+
+### Adding an extension module
+Extensions all follow the logo module's shape so they stay uniform: a skill at
+`.claude/skills/<name>/SKILL.md`, a deterministic engine at `scripts/generate-<name>.js` that reads
+`brand.json` and writes notice-stamped output into `intro-output/`, an `npm run <name>` script,
+registration in `brand-guardian.js` (`OPTIONAL_ARTIFACTS`) and `bundle.js`, and a line in the
+phase-07 menu. Keep everything exploratory and token-driven — the heavyweight, production versions
+belong in the real Playbook.
 
 ## Conventions
 

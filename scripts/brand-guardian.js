@@ -31,7 +31,10 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 
 const ARTIFACTS = ['style-tile.html', 'style-guide.html', 'messaging-framework.html'];
-const PALETTE_FILES = new Set(['style-tile.html', 'style-guide.html']);
+// Optional module outputs: QA'd when present, but never warned-about when absent
+// (the logo + any future extension modules are opt-in).
+const OPTIONAL_ARTIFACTS = ['logo.html'];
+const PALETTE_FILES = new Set(['style-tile.html', 'style-guide.html', 'logo.html']);
 
 function parseArgs(argv) {
   const a = { dir: null, config: null, json: false, report: null, help: false };
@@ -97,14 +100,16 @@ function run(args) {
   }
   const brand = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
-  const present = ARTIFACTS.filter((f) => fs.existsSync(path.join(dir, f)));
-  if (present.length === 0) {
+  const requiredPresent = ARTIFACTS.filter((f) => fs.existsSync(path.join(dir, f)));
+  if (requiredPresent.length === 0) {
     add('ERROR', 'artifacts', '-', `No artifacts found in ${path.relative(ROOT, dir)}/ — run "npm run generate" first.`);
     return { findings, dir, configPath, files: [] };
   }
   for (const f of ARTIFACTS) {
-    if (!present.includes(f)) add('WARN', 'artifacts', f, 'Expected artifact is missing.');
+    if (!requiredPresent.includes(f)) add('WARN', 'artifacts', f, 'Expected artifact is missing.');
   }
+  // Optional module outputs are checked only when they exist.
+  const present = requiredPresent.concat(OPTIONAL_ARTIFACTS.filter((f) => fs.existsSync(path.join(dir, f))));
 
   const palette = (brand.style && brand.style.palette) || [];
   const type = (brand.style && brand.style.type) || {};

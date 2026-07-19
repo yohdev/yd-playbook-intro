@@ -62,6 +62,11 @@ Run the phases in order. Each phase file has the detail.
 - Run `npm run bundle`, surface `intro-bundle.zip` for download (via `SendUserFile` when available),
   and give directions to view the HTML locally and reuse the files in the real Playbook.
 
+### Phase 07 — Extensions (optional) → `phases/phase-07-extensions.md`
+- After the core deliverable, offer optional on-brand add-ons built from the same `brand.json` —
+  starting with **MVP logo concepts** via the `brand-logo` skill — then refresh the bundle. Entirely
+  opt-in; the base deliverable is already complete. New extension modules plug in here.
+
 ## Key Rules
 - Everything produced is exploratory and MUST carry the notice (banner + metadata). Never strip it.
 - No invented brand facts — every value comes from the user; label and record any assumed defaults.

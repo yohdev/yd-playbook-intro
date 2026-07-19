@@ -22,7 +22,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const ARTIFACTS = ['style-tile.html', 'style-guide.html', 'messaging-framework.html'];
-const SKILLS = ['brand-voice', 'brand-style-guide', 'brand-messaging-framework', 'brand-guardian'];
+const SKILLS = ['brand-voice', 'brand-style-guide', 'brand-messaging-framework', 'brand-logo', 'brand-guardian'];
 
 function parseArgs(argv) {
   const a = { dir: null, out: null };
@@ -67,6 +67,21 @@ function main() {
   for (const f of ARTIFACTS) fs.copyFileSync(path.join(srcDir, f), path.join(bundleDir, 'artifacts', f));
   fs.writeFileSync(path.join(bundleDir, 'brand.json'), JSON.stringify(brand, null, 2) + '\n');
 
+  // 1b) optional module outputs (logo, future extensions) — included when present
+  let hasLogo = false;
+  const logoSheet = path.join(srcDir, 'logo.html');
+  if (fs.existsSync(logoSheet)) {
+    fs.copyFileSync(logoSheet, path.join(bundleDir, 'artifacts', 'logo.html'));
+    hasLogo = true;
+  }
+  const logoDir = path.join(srcDir, 'logo');
+  if (fs.existsSync(logoDir)) {
+    const dst = path.join(bundleDir, 'artifacts', 'logo');
+    fs.mkdirSync(dst, { recursive: true });
+    for (const f of fs.readdirSync(logoDir)) fs.copyFileSync(path.join(logoDir, f), path.join(dst, f));
+    hasLogo = true;
+  }
+
   // 2) the 4 skills, each stamped for reuse
   const stamp = (name) =>
     `<!-- CONFIGURED VIA yd-playbook-intro for "${brandName}".\n` +
@@ -107,8 +122,8 @@ function main() {
   const rel = path.relative(ROOT, produced);
   console.log(`\n📦 Bundle ready: ${rel}`);
   console.log('   Contents:');
-  console.log('     artifacts/  → style-tile.html, style-guide.html, messaging-framework.html');
-  console.log('     skills/     → brand-voice, brand-style-guide, brand-messaging-framework, brand-guardian');
+  console.log(`     artifacts/  → style-tile.html, style-guide.html, messaging-framework.html${hasLogo ? ', logo.html + logo/' : ''}`);
+  console.log('     skills/     → brand-voice, brand-style-guide, brand-messaging-framework, brand-logo, brand-guardian');
   console.log('     brand.json  → your reusable base requirements');
   console.log('     README.md   → how to view locally + how to reuse');
   console.log('\n   To view: unzip it, then open any file in artifacts/ in your browser.');

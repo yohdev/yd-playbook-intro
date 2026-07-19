@@ -6,6 +6,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "generate": "node scripts/generate.js",
+    "logo": "node scripts/generate-logo.js",
     "guardian": "node scripts/brand-guardian.js",
     "bundle": "node scripts/bundle.js",
     "serve": "python3 -m http.server 8000 --directory intro-output"
