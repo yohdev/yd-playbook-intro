@@ -25,9 +25,11 @@ figures: those are bracketed placeholders the founder fills in. Same rule as the
 no fabricated facts, only configured tokens.
 
 ## Dependency note
-This is the one module with a package dependency: **`pptxgenjs`** (pure JS — no native binaries, no
-network). Run `npm install` once from the repo root before the first `npm run deck`. The core intro
-flow stays dependency-free; only this module needs it.
+This is the one module with a package dependency: **`pptxgenjs`** (pure JS — no native binaries). In
+Claude Code on the web it installs itself: the repo's `SessionStart` hook (`.claude/settings.json` →
+`scripts/install_pkgs.sh`) runs `npm install` automatically at session start (cloud-only, idempotent,
+never blocks). When working locally, run `npm install` once from the repo root before the first
+`npm run deck`. The core intro flow stays dependency-free; only this module needs it.
 
 ## What this skill reads and writes
 - **Reads:** `brand.json.brand` (name, one_liner, positioning), `brand.json.messaging`
@@ -38,11 +40,12 @@ flow stays dependency-free; only this module needs it.
 1. **Explain in one line** what this produces: a real, editable `.pptx` in a proven pitch order
    (cover → problem → solution → pillars → audience → voice → market → model → traction → team → ask →
    close), on-brand from your tokens, with placeholders where only you have the numbers.
-2. **Install once (if needed), then generate:**
+2. **Generate:**
    ```bash
-   npm install      # first time only — pulls pptxgenjs
    npm run deck
    ```
+   In Claude Code on the web the dependency is already installed by the `SessionStart` hook, so this
+   just works. If you're running locally and `pptxgenjs` isn't installed yet, run `npm install` first.
    Name the split again: the skill decided *what*; `scripts/generate-deck.js` did the rendering — the
    same "skill drives, engine renders" pattern as `generate.js`.
 3. **Walk the deck.** Point out which slides came straight from `brand.json` (positioning, the three

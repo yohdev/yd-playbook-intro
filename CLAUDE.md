@@ -49,10 +49,12 @@ offers an **optional extensions menu** (phase 07) for on-brand add-ons built fro
 (an editable `.pptx` via `scripts/generate-deck.js`).
 
 The deck module is the **one exception to "wiring-only, zero-dependency"**: it needs `pptxgenjs` (pure
-JS, no native binaries), declared in `package.json`. Run `npm install` before `npm run deck`. Its
-`.pptx` can't carry the HTML notice the guardian scans, so the engine bakes the exploratory notice into
-the deck itself (cover badge + per-slide footer + file properties) — enforcement at generation time
-instead of via the guardian.
+JS, no native binaries), declared in `package.json`. In Claude Code on the web the `SessionStart` hook
+in `.claude/settings.json` runs `scripts/install_pkgs.sh` to install it automatically (cloud-only,
+idempotent, never blocks the session), so testers never run anything; when working locally, run
+`npm install` before `npm run deck`. Its `.pptx` can't carry the HTML notice the guardian scans, so the
+engine bakes the exploratory notice into the deck itself (cover badge + per-slide footer + file
+properties) — enforcement at generation time instead of via the guardian.
 
 ### Adding an extension module
 Extensions all follow the logo module's shape so they stay uniform: a skill at

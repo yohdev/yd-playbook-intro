@@ -25,6 +25,10 @@ Run one interactive setup session. By the end you will have:
 4. **Captured a reusable `brand.json`** — the base requirements the real Playbook picks up later.
 5. **Downloaded a zip** of all of the above, with directions for viewing it locally.
 
+After the core session, an **optional extensions menu** offers on-brand add-ons built from the same
+`brand.json`: **MVP logo concepts** (`brand-logo`) and an **editable pitch deck** (`brand-pitch-deck`,
+a `.pptx`). Both are opt-in — the base deliverable is already complete without them.
+
 ## Quickstart (3 steps)
 
 1. **Open this repo in Claude Code** — web (claude.ai/code), desktop, or mobile. No install needed.
@@ -43,7 +47,10 @@ That's it. There's nothing to configure first and nothing you can break.
 | `.claude/skills/brand-voice/` | Template skill: captures & expresses brand voice |
 | `.claude/skills/brand-style-guide/` | Template skill: renders the style-guide outline |
 | `.claude/skills/brand-messaging-framework/` | Template skill: renders the messaging outline |
+| `.claude/skills/brand-logo/` | Optional extension: MVP logo concepts |
+| `.claude/skills/brand-pitch-deck/` | Optional extension: an editable `.pptx` pitch deck |
 | `.claude/skills/brand-guardian/` | The QA agent/loop that checks every artifact |
+| `scripts/generate.js` · `generate-logo.js` · `generate-deck.js` | The deterministic engines that render the artifacts |
 | `scripts/brand-guardian.js` | The zero-dependency QA engine the guardian runs |
 | `scripts/bundle.js` | Assembles + zips your deliverable |
 | `templates/` | The HTML templates the artifacts are built from |
@@ -61,9 +68,15 @@ purpose. This is a learning tool. The value you keep is the *understanding* and 
 You don't need to, but if you're curious:
 
 ```bash
+npm run generate   # build the 3 artifacts from intro-output/brand.json
 npm run guardian   # QA the generated artifacts in intro-output/
 npm run bundle     # assemble + zip the deliverable
 npm run serve      # preview generated HTML at http://localhost:8000 (needs python3)
+
+# optional extensions (built from the same brand.json)
+npm run logo       # MVP logo concepts → intro-output/logo/ + logo.html
+npm run deck       # editable pitch deck → intro-output/pitch-deck.pptx
+                   # (cloud sessions auto-install its one dependency; locally run `npm install` first)
 ```
 
 ---

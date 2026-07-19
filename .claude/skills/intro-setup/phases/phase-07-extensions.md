@@ -26,8 +26,9 @@ complete deliverable. Present it as a friendly menu, not a requirement.
      choose one.
    - **Pitch deck:** explain in one line (an editable `.pptx` in a proven pitch order, on-brand from
      your tokens, with placeholders where only the founder has the numbers). Route through
-     `brand-pitch-deck` (`npm install` once, then `npm run deck`). Walk which slides came from
-     `brand.json` (positioning, pillars, audience, voice) vs. the labeled placeholders.
+     `brand-pitch-deck` (just `npm run deck` — the dependency auto-installs via the `SessionStart` hook
+     in cloud sessions; locally, `npm install` first). Walk which slides came from `brand.json`
+     (positioning, pillars, audience, voice) vs. the labeled placeholders.
 3. **Refresh the bundle.** After any module runs, re-run the packager so the new outputs ride along:
    ```bash
    npm run bundle
