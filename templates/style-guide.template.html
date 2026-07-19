@@ -20,7 +20,67 @@
     becomes the developer-facing source of truth (with a machine-readable <code>theme.json</code>).</p>
   </header>
 
-  <h2>01 · Color tokens</h2>
+  <h2>01 · Logo</h2>
+  <p>The primary mark and wordmark. The jar reads as <em>“stocked”</em>; the wordmark sets
+  <strong>PantryPal</strong> in the headline face, with <em>Pal</em> carried as an italic accent in the
+  brand's primary color. Everything below is drawn from the same tokens as the rest of this system.</p>
+
+  <style>
+    .logo-stage{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;margin:1.1rem 0 .4rem}
+    @media (max-width:640px){.logo-stage{grid-template-columns:1fr}}
+    .logo-col{display:flex;flex-direction:column}
+    .logo-board{display:flex;align-items:center;justify-content:center;gap:1rem;padding:2.2rem 1.5rem;
+      border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);min-height:150px}
+    .logo-board--light{background:var(--color-cream)}
+    .logo-board--ink{background:var(--color-ink)}
+    .logo-lockup{display:flex;align-items:center;gap:.85rem}
+    .logo-jar{flex:none}
+    .logo-jar .lid{fill:var(--color-brand-1)}
+    .logo-jar .body{fill:none;stroke:var(--color-ink);stroke-width:2.6}
+    .logo-jar .check{fill:none;stroke:var(--color-brand-2);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    .logo-board--ink .logo-jar .lid{fill:var(--color-cream)}
+    .logo-board--ink .logo-jar .body{stroke:var(--color-cream)}
+    .logo-board--ink .logo-jar .check{stroke:var(--color-cream)}
+    .logo-wm{font-family:var(--font-headline);font-weight:700;font-size:2.1rem;letter-spacing:-.01em;line-height:1}
+    .logo-wm .pantry{color:var(--color-ink)}
+    .logo-wm .pal{color:var(--color-brand-1);font-style:italic}
+    .logo-board--ink .logo-wm .pantry,.logo-board--ink .logo-wm .pal{color:var(--color-cream)}
+    .logo-cap{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--color-ink);opacity:.55;margin:.5rem 0 0;text-align:center}
+  </style>
+
+  <div class="logo-stage">
+    <div class="logo-col">
+      <div class="logo-board logo-board--light">
+        <div class="logo-lockup">
+          <svg class="logo-jar" width="62" height="62" viewBox="0 0 64 64" role="img" aria-label="PantryPal jar mark">
+            <rect class="lid" x="19" y="7" width="26" height="6" rx="2"/>
+            <rect class="lid" x="16" y="14.5" width="32" height="5" rx="2"/>
+            <rect class="body" x="16.5" y="20.5" width="31" height="35" rx="8"/>
+            <path class="check" d="M24 38 l6 6 l12 -15"/>
+          </svg>
+          <span class="logo-wm"><span class="pantry">Pantry</span><span class="pal">Pal</span></span>
+        </div>
+      </div>
+      <p class="logo-cap">Primary lockup · on cream</p>
+    </div>
+    <div class="logo-col">
+      <div class="logo-board logo-board--ink">
+        <div class="logo-lockup">
+          <svg class="logo-jar" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+            <rect class="lid" x="19" y="7" width="26" height="6" rx="2"/>
+            <rect class="lid" x="16" y="14.5" width="32" height="5" rx="2"/>
+            <rect class="body" x="16.5" y="20.5" width="31" height="35" rx="8"/>
+            <path class="check" d="M24 38 l6 6 l12 -15"/>
+          </svg>
+          <span class="logo-wm"><span class="pantry">Pantry</span><span class="pal">Pal</span></span>
+        </div>
+      </div>
+      <p class="logo-cap">Reversed · on ink</p>
+    </div>
+  </div>
+
+  <h2>02 · Color tokens</h2>
   <p>Every color carries a <em>role</em>, not just a hex — that's what lets the system stay consistent.</p>
   <div class="swatches">
     {{# each style.palette }}
@@ -35,7 +95,7 @@
     {{/each}}
   </div>
 
-  <h2>02 · Typography</h2>
+  <h2>03 · Typography</h2>
   <div class="grid grid-2">
     <div class="card">
       <p class="eyebrow">Headline</p>
@@ -50,13 +110,13 @@
   </div>
   <p class="muted">Mono / code: <code>{{ style.type.mono }}</code></p>
 
-  <h2>03 · Type scale</h2>
+  <h2>04 · Type scale</h2>
   <div class="specimen"><span class="label">display</span><div class="display" style="font-size:var(--text-display)">Display heading</div></div>
   <div class="specimen"><span class="label">xl / h2</span><div style="font-family:var(--font-headline);font-size:var(--text-xl)">Section heading</div></div>
   <div class="specimen"><span class="label">lg / h3</span><div style="font-family:var(--font-headline);font-size:var(--text-lg)">Subheading</div></div>
   <div class="specimen"><span class="label">base</span><div class="bodyspec">Body copy at the base size — the size most words will be read at.</div></div>
 
-  <h2>04 · Shape &amp; components</h2>
+  <h2>05 · Shape &amp; components</h2>
   <p>Corner radius token: <code>{{ style.radius }}</code>. Buttons and cards inherit it:</p>
   <p style="display:flex; gap:.75rem; flex-wrap:wrap;">
     <a class="btn btn--primary" href="#">Primary</a>
@@ -67,7 +127,7 @@
     <p class="muted" style="margin:0;">Surface, border, radius, and type — all from tokens.</p>
   </div>
 
-  <h2>05 · What's still an outline</h2>
+  <h2>06 · What's still an outline</h2>
   <div class="callout">
     <p style="margin:0;">This is an <strong>outline</strong>, on purpose. A full Playbook style guide
     also covers header/footer patterns, spacing scale, states, accessibility (WCAG AA contrast), and a
