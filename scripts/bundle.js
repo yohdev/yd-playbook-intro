@@ -21,7 +21,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const ARTIFACTS = ['style-tile.html', 'style-guide.html', 'messaging-framework.html'];
+const ARTIFACTS = ['style-tile.html', 'style-guide.html', 'messaging-framework.html', 'parkquest-logo.svg', 'logo-preview.html'];
 const SKILLS = ['brand-voice', 'brand-style-guide', 'brand-messaging-framework', 'brand-guardian'];
 
 function parseArgs(argv) {
@@ -107,7 +107,7 @@ function main() {
   const rel = path.relative(ROOT, produced);
   console.log(`\n📦 Bundle ready: ${rel}`);
   console.log('   Contents:');
-  console.log('     artifacts/  → style-tile.html, style-guide.html, messaging-framework.html');
+  console.log('     artifacts/  → style-tile.html, style-guide.html, messaging-framework.html, parkquest-logo.svg, logo-preview.html');
   console.log('     skills/     → brand-voice, brand-style-guide, brand-messaging-framework, brand-guardian');
   console.log('     brand.json  → your reusable base requirements');
   console.log('     README.md   → how to view locally + how to reuse');
